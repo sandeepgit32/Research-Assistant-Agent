@@ -1,0 +1,31 @@
+# Default maximum results for different search types
+basic_search_limits:
+  # General web search default limit
+  web_search: 3
+
+standard_search_limits:
+  # General web search default limit
+  web_search: 5
+  # News search default limit
+  news_search: 3
+
+deep_search_limits:
+  # General web search default limit
+  web_search: 5
+  # Academic/scholarly search default limit
+  academic_search: 3
+  # News search default limit
+  news_search: 3
+
+# Output formatting
+output:
+  # JSON indentation level for formatted output (reduced for smaller responses)
+  json_indent: 1
+
+# Logging configuration
+logging:
+  # Logging level (DEBUG, INFO, WARNING, ERROR, CRITICAL)
+  level: INFO
+# Bedrock Model ID
+model_id: amazon.nova-pro-v1:0
+# model_id: anthropic.claude-3-haiku-20240307-v1:0

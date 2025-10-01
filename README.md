@@ -1,6 +1,6 @@
 # 🔍 AI Research Assistant
 
-A comprehensive research automation tool powered by AWS Bedrock and Serper API. This intelligent system uses a hierarchical multi-agent approach with specialized tool access to conduct thorough research including web search, academic sources, news analysis, and fact-checking across any topic or domain.
+A comprehensive research automation tool powered by AWS Bedrock and Serper API. This intelligent system uses a hierarchical multi-agent approach with specialized tool access to conduct thorough research including web search, academic sources, and news analysis across any topic or domain.
 
 ## 🌟 Features
 
@@ -9,21 +9,20 @@ A comprehensive research automation tool powered by AWS Bedrock and Serper API. 
 - **🌐 Web Search**: Comprehensive information gathering from web sources
 - **📚 Academic Research**: Access to scholarly articles and research papers  
 - **📰 News Analysis**: Current events and recent developments tracking
-- **✅ Fact Checking**: Information verification and cross-referencing
 - **🤖 Multi-Agent System**: Specialized AI agents for different research domains
 - **🌐 Web Interface**: Professional Gradio-based UI for easy interaction
 
 ### Research Depth Levels
 
-- **Basic**: Quick overview with web search and fact-checking
-- **Standard**: Comprehensive analysis with current events  
-- **Deep**: Extensive multi-source research with academic sources
+- **Basic**: Quick web search overview using authoritative sources
+- **Standard**: Comprehensive analysis with web search and current events  
+- **Deep**: Extensive multi-source research with web, news, and academic sources
 
 ### Output Formats
 
-- **Executive Summary**: Complete research findings and analysis
-- **Key Insights**: Major discoveries and important points
-- **Recommendations**: Actionable suggestions based on research
+- **Research Report**: Complete research findings with structured analysis
+- **Source Citations**: All sources properly referenced and numbered
+- **Metadata**: Research date, depth level, and total sources used
 
 ## 🛠️ Technology Stack
 
@@ -99,10 +98,9 @@ Create a `.env` file based on `.env.example`:
 cp .env.example .env
 ```
 
-Edit `.env` with your API keys:
+Edit `.env` with your API key:
 
 ```env
-OPENAI_API_KEY=sk-your-actual-openai-key-here
 SERPER_API_KEY=your-actual-serper-key-here
 ```
 
@@ -122,40 +120,15 @@ The application will be available at: `http://localhost:7860`
    - Examples: "artificial intelligence ethics", "renewable energy developments", "quantum computing advances", "climate change impacts"
 
 2. **Select Research Depth**:
-   - **Basic**: Web search + fact-checking
-   - **Standard**: Web search + fact-checking + news analysis
-   - **Deep**: Full workflow including academic research
+   - **Basic**: Web search only
+   - **Standard**: Web search + news analysis
+   - **Deep**: Web search + news analysis + academic research
 
 3. **Choose Focus Areas** (for Deep research):
    - Specific topics to emphasize across all research agents
 
 4. **Review Results**: 
-   - **Executive Summary**: Comprehensive report synthesized by Research Coordinator from all participating agents
-
-### Programmatic Usage
-
-```python
-from src.agents.research_assistant import conduct_research
-import asyncio
-
-async def main():
-    # Basic research
-    result = await conduct_research(
-        query="artificial intelligence ethics",
-        research_depth="Basic"
-    )
-    
-    # Deep research with focus areas
-    result = await conduct_research(
-        query="renewable energy developments",
-        research_depth="Deep",
-        focus_areas=["solar panels", "wind power", "battery storage"]
-    )
-    
-    print(result.executive_summary)
-
-asyncio.run(main())
-```
+   - **Research Report**: Comprehensive analysis reviewed and polished by Proof Reader Agent
 
 ## 📁 Project Structure
 
@@ -196,53 +169,47 @@ The system implements a sequential research workflow where each agent has specia
 #### Agent Tool Specialization
 
 ```
-Research Coordinator    → Tools: [search_web]
-Information Gatherer    → Tools: [fact_check, deep_research]  
-News Analyst           → Tools: [search_news]
-Academic Researcher    → Tools: [search_academic]
+Basic Research Agent    → Tools: [search_web]
+Standard Research Agent → Tools: [search_web, search_news]  
+Deep Research Agent     → Tools: [search_web, search_news, search_academic]
+Proof Reader Agent      → Tools: [search_web, search_news, search_academic]
 ```
 
 #### Research Workflows by Depth
 
 **Basic Research Flow:**
 ```
-1. Research Coordinator (search_web) 
+1. Basic Research Agent (search_web) 
    ↓ 
-2. Information Gatherer (fact_check)
+2. Proof Reader Agent (quality review)
    ↓
-3. Coordinator synthesizes final report
+3. Final polished report
 ```
 
 **Standard Research Flow:**
 ```
-1. Research Coordinator (search_web)
+1. Standard Research Agent (search_web + search_news)
    ↓
-2. Information Gatherer (fact_check) 
+2. Proof Reader Agent (quality review)
    ↓
-3. News Analyst (search_news)
-   ↓
-4. Coordinator synthesizes final report
+3. Final polished report
 ```
 
 **Deep Research Flow:**
 ```
-1. Research Coordinator (search_web)
+1. Deep Research Agent (search_web + search_news + search_academic)
    ↓
-2. Information Gatherer (fact_check + deep_research)
-   ↓  
-3. News Analyst (search_news)
+2. Proof Reader Agent (quality review)
    ↓
-4. Academic Researcher (search_academic)
-   ↓
-5. Coordinator synthesizes final report
+3. Final polished report
 ```
 
 ### Key Principles
 
-- **Sequential Execution**: Agents work in defined order for optimal information building
-- **Tool Specialization**: Each agent restricted to their domain-specific tools
-- **Fresh Query Access**: All agents receive the original query independently  
-- **Coordinator Synthesis**: Final results integrated by Research Coordinator
+- **Depth-Based Tool Access**: Agents have access to different tool combinations based on research depth
+- **Quality Assurance**: All reports reviewed by Proof Reader Agent for accuracy and clarity
+- **Structured Output**: Consistent ResearchReport format with proper source citation
+- **Multi-Source Integration**: Deep research combines web, news, and academic sources
 
 ## 🔧 Configuration
 
@@ -250,7 +217,6 @@ Academic Researcher    → Tools: [search_academic]
 
 | Variable | Description | Required |
 |----------|-------------|----------|
-| `OPENAI_API_KEY` | OpenAI API key for AI agents | ✅ Yes |
 | `SERPER_API_KEY` | Serper API key for search functionality | ✅ Yes |
 
 ### Configuration File
@@ -262,26 +228,6 @@ The `config/config.yaml` file contains:
 - **Logging Configuration**: Adjustable logging levels
 - **Output Formatting**: JSON formatting preferences
 
-### Hierarchical Agent System
-
-The system uses specialized agents with restricted tool access:
-
-- **Research Coordinator**: 
-  - **Tools**: `search_web` only
-  - **Role**: Initiates research, orchestrates workflow, synthesizes final results
-
-- **Information Gatherer**: 
-  - **Tools**: `fact_check`, `deep_research` 
-  - **Role**: Information verification and comprehensive analysis
-
-- **News Analyst**: 
-  - **Tools**: `search_news` only
-  - **Role**: Current events and recent developments specialist
-
-- **Academic Researcher**: 
-  - **Tools**: `search_academic` only  
-  - **Role**: Scholarly sources and research papers specialist
-
 ## 📊 API Integration
 
 ### Serper API Services Used
@@ -289,68 +235,6 @@ The system uses specialized agents with restricted tool access:
 - **Google Search**: General web research and information gathering
 - **Google Scholar**: Academic and research paper analysis
 - **Google News**: Current events and recent developments
-
-### Data Processing
-
-- Real-time search result processing
-- Structured data extraction and validation
-- Multi-source information synthesis
-- Comprehensive fact-checking and verification
-
-## 🛡️ Security & Best Practices
-
-- Environment variables for sensitive API keys
-- Input validation using Pydantic models
-- Error handling and logging throughout the application
-- Rate limiting considerations for API calls
-- Ethical research practices and guardrails
-
-## 🐛 Troubleshooting
-
-### Common Issues
-
-1. **Missing API Keys**
-   ```
-   Error: OPENAI_API_KEY not found
-   ```
-   **Solution**: Ensure your `.env` file contains valid API keys
-
-2. **Import Errors**
-   ```
-   ModuleNotFoundError: No module named 'agents'
-   ```
-   **Solution**: Install missing dependencies: `pip install openai-agents`
-
-3. **Search Failures**
-   ```
-   Serper API search error
-   ```
-   **Solution**: Check Serper API key validity and quota limits
-
-4. **Graphviz Visualization Error**
-   ```
-   Error: failed to execute PosixPath('dot'), make sure the Graphviz executables are on your systems' PATH
-   ```
-   **Solution**: 
-   - **Linux**: `sudo apt install graphviz` (Ubuntu/Debian) or `sudo yum install graphviz` (CentOS/RHEL)
-   - **macOS**: `brew install graphviz`
-   - **Windows**: Download from https://graphviz.org/download/ and add to PATH
-   - Verify installation: `dot -V`
-
-### Debug Mode
-
-Enable debug logging by setting:
-```python
-logging.basicConfig(level=logging.DEBUG)
-```
-
-## 🤝 Contributing
-
-1. Fork the repository
-2. Create a feature branch (`git checkout -b feature/amazing-feature`)
-3. Commit changes (`git commit -m 'Add amazing feature'`)
-4. Push to branch (`git push origin feature/amazing-feature`)
-5. Open a Pull Request
 
 ## 📄 License
 
@@ -363,13 +247,3 @@ This project is licensed under the MIT License - see the LICENSE file for detail
 - [Gradio Documentation](https://gradio.app/docs/)
 - [Pydantic Documentation](https://docs.pydantic.dev/)
 
-## 💬 Support
-
-For questions, issues, or contributions, please:
-- Open an issue on GitHub
-- Check the troubleshooting section
-- Review the documentation
-
----
-
-**Built with ❤️ for intelligent research automation**

@@ -13,8 +13,6 @@ Available Tools:
 - search_web: General web search for comprehensive information gathering
 - search_academic: Academic and scholarly sources search
 - search_news: Recent news and current events research
-- fact_check: Verification and cross-referencing of information
-- deep_research: Multi-source comprehensive research on complex topics
 
 Each tool returns structured JSON data with consistent error handling and status
 reporting, enabling reliable integration with AI agent workflows.

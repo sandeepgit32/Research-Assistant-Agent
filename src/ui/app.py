@@ -134,18 +134,18 @@ def create_interface():
                 ### Research Workflow
                 
                 **🌐 Basic Research**
-                - Coordinator → Basic Research Agent
-                - Tools: Web search + Fact-checking
-                - Quick, verified foundational research
+                - Basic Research Agent → Proof Reader
+                - Tools: Web search only
+                - Quick, foundational research
 
                 **📚 Standard Research**
-                - Coordinator → Standard Research Agent
-                - Tools: Web search + Fact-checking + News
+                - Standard Research Agent → Proof Reader
+                - Tools: Web search + News
                 - Comprehensive analysis with current events
                             
                 **📰 Deep Research**
-                - Coordinator → Deep Research Agent
-                - Tools: Deep research + Fact-check + News + Academic
+                - Deep Research Agent → Proof Reader
+                - Tools: Web search + News + Academic
                 - Exhaustive multi-source research with scholarly sources
                 
                 ### Example

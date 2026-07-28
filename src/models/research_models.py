@@ -80,37 +80,37 @@ class ResearchReport(BaseModel):
     research_depth: str = Field(default="Standard", description="Research depth level")
 
 
-class ResearchQuery(BaseModel):
-    """
-    Structured input for research requests with validation and processing options.
+# class ResearchQuery(BaseModel):
+#     """
+#     Structured input for research requests with validation and processing options.
 
-    Defines the parameters and options for research queries, ensuring consistent
-    input handling and validation across the Research Assistant system.
+#     Defines the parameters and options for research queries, ensuring consistent
+#     input handling and validation across the Research Assistant system.
 
-    Attributes:
-        query (str): Main research question or topic
-        research_depth (str): Desired research depth (Basic/Standard/Deep)
-        focus_areas (List[str]): Specific areas to emphasize in research
-        max_results (int): Maximum number of search results per query
-        include_news (bool): Whether to include recent news in research
-        include_academic (bool): Whether to focus on academic sources
-        time_range (Optional[str]): Time range for search results e.g. "past year"
-    """
+#     Attributes:
+#         query (str): Main research question or topic
+#         research_depth (str): Desired research depth (Basic/Standard/Deep)
+#         focus_areas (List[str]): Specific areas to emphasize in research
+#         max_results (int): Maximum number of search results per query
+#         include_news (bool): Whether to include recent news in research
+#         include_academic (bool): Whether to focus on academic sources
+#         time_range (Optional[str]): Time range for search results e.g. "past year"
+#     """
 
-    query: str = Field(..., description="Research question or topic")
-    research_depth: str = Field(
-        default="Standard",
-        description="Research depth level",
-        pattern="^(Basic|Standard|Deep)$",
-    )
-    focus_areas: List[str] = Field(
-        default_factory=list, description="Specific research focus areas"
-    )
-    max_results: int = Field(
-        default=15, ge=1, le=50, description="Maximum search results per query"
-    )
-    include_news: bool = Field(default=True, description="Include recent news sources")
-    include_academic: bool = Field(
-        default=False, description="Focus on academic sources"
-    )
-    time_range: Optional[str] = Field(None, description="Time range for search results")
+#     query: str = Field(..., description="Research question or topic")
+#     research_depth: str = Field(
+#         default="Standard",
+#         description="Research depth level",
+#         pattern="^(Basic|Standard|Deep)$",
+#     )
+#     focus_areas: List[str] = Field(
+#         default_factory=list, description="Specific research focus areas"
+#     )
+#     max_results: int = Field(
+#         default=15, ge=1, le=50, description="Maximum search results per query"
+#     )
+#     include_news: bool = Field(default=True, description="Include recent news sources")
+#     include_academic: bool = Field(
+#         default=False, description="Focus on academic sources"
+#     )
+#     time_range: Optional[str] = Field(None, description="Time range for search results")

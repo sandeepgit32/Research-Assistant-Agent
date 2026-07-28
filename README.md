@@ -58,37 +58,9 @@ python main.py
 
 The application will be available at: `http://localhost:7860`
 
-## Project Structure
-
-```
-Research-Agent-Serper-API/
-├── main.py                     # Main application entry point
-├── README.md                   # Project documentation
-├── requirements.txt            # Python dependencies
-├── .env.example               # Environment variables template
-├── .env                       # Your API keys (create from example)
-├── config/
-│   └── config.yaml            # Application configuration
-├── src/
-│   ├── __init__.py
-│   ├── agents/
-│   │   ├── __init__.py
-│   │   └── research_assistant.py    # Multi-agent research orchestration
-│   ├── api/
-│   │   ├── __init__.py
-│   │   └── serper_client.py         # Serper API integration
-│   ├── models/
-│   │   ├── __init__.py
-│   │   └── research_models.py       # Pydantic data models
-│   ├── tools/
-│   │   ├── __init__.py
-│   │   └── research_tools.py        # Research function tools
-│   └── ui/
-│       ├── __init__.py
-│       └── app.py                   # Gradio web interface
-```
-
 ## Multi-Agent Architecture
+
+![Architecture](research_agent.drawio.png)
 
 Based on the selected research depth, the system routes the request to the appropriate AI agent. Each agent has access only to the tools required for its task, ensuring efficient and focused research. After the information is gathered, it is passed to the Proof Reader Agent, which reviews the content, improves clarity, and generates a well-structured research report with citations.
 

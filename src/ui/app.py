@@ -1,5 +1,5 @@
 """
-Research Assistant Web Application
+Research Assistant Web Application using Gradio.
 """
 
 import logging
@@ -9,7 +9,8 @@ import nest_asyncio
 
 from src.agents.research_assistant import conduct_research
 
-# Enable nested event loops for Gradio compatibility
+# Enable nested event loops for Gradio compatibility. It allows an event loop
+# to be started even if another event loop is already running.
 nest_asyncio.apply()
 
 # Configure logging

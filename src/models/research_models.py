@@ -35,7 +35,9 @@ class SearchResult(BaseModel):
         rank (Optional[int]): Position in search results for relevance tracking
     """
 
-    title: str = Field(..., description="Title of the search result")
+    title: str = Field(
+        ..., description="Title of the search result"
+    )  # The ellipsis indicates that field is required. It has no default value.
     link: str = Field(..., description="URL of the search result")
     snippet: str = Field(..., description="Brief description or excerpt")
     source: Optional[str] = Field(None, description="Source publication or domain")

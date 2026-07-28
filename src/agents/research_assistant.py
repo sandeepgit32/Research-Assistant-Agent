@@ -12,8 +12,6 @@ import re
 from datetime import datetime
 
 from agents import Agent, Runner
-# from agents.extensions.visualization import draw_graph
-
 from src.models.research_models import ResearchReport
 from src.tools.research_tools import (
     load_config,
@@ -39,7 +37,7 @@ class ResearchAssistantAgents:
         """Create specialized research agents."""
         logger.info("Initializing research agents...")
 
-        # Proof Reader Agent - Quality assurance
+        # Proof Reader Agent
         self.proof_reader_agent = Agent(
             name="Proof_Reader_Agent",
             instructions=f"""You are a Proof Reader Agent. Review research reports for accuracy, 
@@ -102,7 +100,7 @@ class ResearchAssistantAgents:
             - news search: call with the query and max_results={config["standard_search_limits"]["news_search"]}
 
             Research Strategy:
-            - Get information from both web and news sources for a well-rounded view
+            - Get information from both web and news sources for a balanced perpective.
             - Prioritize recent and relevant news articles to capture current developments
             - Synthesize information from multiple sources for depth and context
             - Ensure factual accuracy and cross-verify critical data
@@ -211,6 +209,9 @@ async def conduct_research(
         if not isinstance(report, ResearchReport):
             # Attempt to parse text output into ResearchReport
             try:
+                """
+                The following code parses a research report into two parts: the main content and the sources. It uses regular expressions to extract everything between the report header and the Sources: section as the content, and everything after Sources: as the source list. The sources are then split on newlines or commas, whitespace is removed from each entry, and any empty entries are discarded.
+                """
                 content_match = re.search(
                     r"(?i)(?<=\n\n)(.*?)(?=\n\nSources:)", report, re.DOTALL
                 )
@@ -242,13 +243,6 @@ async def conduct_research(
                     research_date=datetime.now().strftime("%Y-%m-%d"),
                     research_depth=research_depth,
                 )
-        # # Optional visualization
-        # try:
-        #     draw_graph(
-        #         research_system.proof_reader_agent, filename="research_agent_graph"
-        #     )
-        # except Exception as e:
-        #     logger.warning(f"Graph generation failed: {e}")
 
         logger.info("Research completed successfully")
         return report

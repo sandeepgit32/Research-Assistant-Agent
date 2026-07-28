@@ -2,20 +2,13 @@
 Research Assistant Tools - AI Agent Function Tools
 
 This module provides specialized function tools for the Research Assistant system.
-Each tool is designed to gather specific types of information through Serper API
-integration, enabling comprehensive research across multiple domains and sources.
-
-The tools are optimized for use with the OpenAI Agents SDK and provide structured
-data output in JSON format for consistent processing by AI agents. All tools include
-comprehensive error handling and logging for reliable operation.
+Each tool is designed to gather specific types of information through Serper API.
+All tools include comprehensive error handling and logging for reliable operation.
 
 Available Tools:
 - search_web: General web search for comprehensive information gathering
+- search_news: Recent news and current events search
 - search_academic: Academic and scholarly sources search
-- search_news: Recent news and current events research
-
-Each tool returns structured JSON data with consistent error handling and status
-reporting, enabling reliable integration with AI agent workflows.
 """
 
 import json
@@ -23,9 +16,9 @@ import logging
 import os
 
 import yaml
-from agents import function_tool
 from dotenv import load_dotenv
 
+from agents import function_tool
 from src.api.serper_client import SerperApiUtils
 
 # Configure logging
@@ -126,6 +119,71 @@ def search_web(query: str, max_results: int) -> str:
 
 
 @function_tool
+def search_news(query: str, max_results: int) -> str:
+    """
+    Search for recent news articles and current events information.
+
+    This tool searches news sources for the latest information, current events,
+    and recent developments related to the research topic. It's ideal for getting
+    up-to-date information and current perspectives on any subject.
+
+    Args:
+        query (str): The news search query
+        max_results (int): Maximum number of news results to return
+
+    Returns:
+        str: JSON string containing news search results with publication dates and sources
+
+    """
+    logger.info(f"Performing news search for: {query}")
+    logger.info(f"Max news results requested: {max_results}")
+
+    try:
+        search_results = serper_utils.google_news_search(query, max_results)
+
+        if not search_results:
+            logger.warning(f"No news results found for query: {query}")
+            return json.dumps(
+                {
+                    "status": "success",
+                    "query": query,
+                    "results": [],
+                    "message": "No recent news found for the given query",
+                },
+                indent=json_indent,
+            )
+
+        results_data = {
+            "status": "success",
+            "query": query,
+            "search_type": "news",
+            "results": [
+                {
+                    "title": result.title,
+                    "link": result.link,
+                    "snippet": result.snippet,
+                    "source": result.source,
+                    "date": result.date,
+                    "rank": result.rank,
+                }
+                for result in search_results
+            ],
+            "total_results": len(search_results),
+        }
+
+        logger.info(f"Successfully retrieved {len(search_results)} news search results")
+        return json.dumps(results_data, indent=json_indent)
+
+    except Exception as e:
+        error_msg = f"Error performing news search: {str(e)}"
+        logger.error(error_msg)
+        return json.dumps(
+            {"status": "error", "query": query, "error": error_msg, "results": []},
+            indent=json_indent,
+        )
+
+
+@function_tool
 def search_academic(query: str, max_results: int) -> str:
     """
     Search for academic papers and scholarly sources using Google Scholar.
@@ -185,71 +243,6 @@ def search_academic(query: str, max_results: int) -> str:
 
     except Exception as e:
         error_msg = f"Error performing academic search: {str(e)}"
-        logger.error(error_msg)
-        return json.dumps(
-            {"status": "error", "query": query, "error": error_msg, "results": []},
-            indent=json_indent,
-        )
-
-
-@function_tool
-def search_news(query: str, max_results: int) -> str:
-    """
-    Search for recent news articles and current events information.
-
-    This tool searches news sources for the latest information, current events,
-    and recent developments related to the research topic. It's ideal for getting
-    up-to-date information and current perspectives on any subject.
-
-    Args:
-        query (str): The news search query
-        max_results (int): Maximum number of news results to return
-
-    Returns:
-        str: JSON string containing news search results with publication dates and sources
-
-    """
-    logger.info(f"Performing news search for: {query}")
-    logger.info(f"Max news results requested: {max_results}")
-
-    try:
-        search_results = serper_utils.google_news_search(query, max_results)
-
-        if not search_results:
-            logger.warning(f"No news results found for query: {query}")
-            return json.dumps(
-                {
-                    "status": "success",
-                    "query": query,
-                    "results": [],
-                    "message": "No recent news found for the given query",
-                },
-                indent=json_indent,
-            )
-
-        results_data = {
-            "status": "success",
-            "query": query,
-            "search_type": "news",
-            "results": [
-                {
-                    "title": result.title,
-                    "link": result.link,
-                    "snippet": result.snippet,
-                    "source": result.source,
-                    "date": result.date,
-                    "rank": result.rank,
-                }
-                for result in search_results
-            ],
-            "total_results": len(search_results),
-        }
-
-        logger.info(f"Successfully retrieved {len(search_results)} news search results")
-        return json.dumps(results_data, indent=json_indent)
-
-    except Exception as e:
-        error_msg = f"Error performing news search: {str(e)}"
         logger.error(error_msg)
         return json.dumps(
             {"status": "error", "query": query, "error": error_msg, "results": []},

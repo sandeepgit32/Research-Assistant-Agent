@@ -71,4 +71,8 @@ Based on the selected research depth, the system routes the request to the appro
 
 ## Screenshot
 
-![Screenshot](Screenshot-1.png)
+![Screenshot-1](Screenshot-1.png)
+
+![Screenshot-2](Screenshot-2.png)
+
+![Screenshot-3](Screenshot-3.png)

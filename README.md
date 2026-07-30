@@ -68,3 +68,7 @@ Based on the selected research depth, the system routes the request to the appro
 - **Standard Research Agent** – Searches the web and news sources.
 - **Deep Research Agent** – Searches the web, news, and academic literature.
 - **Proof Reader Agent** – Reviews the collected information, improves readability, and produces the final research report with citations.
+
+## Screenshot
+
+![Screenshot](Screenshot-1.png)
